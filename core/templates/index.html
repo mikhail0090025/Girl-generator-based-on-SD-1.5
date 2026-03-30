@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lora AI Studio</title>
+    <link rel="stylesheet" href="/static/styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    
+    <header>
+        <div class="logo">LORA <span>STUDIO</span></div>
+    </header>
+
+    <main class="app-container">
+        <section class="workspace">
+            <div class="glass-card generation-panel">
+                <h2>Create Magic</h2>
+                <div class="input-wrapper">
+                    <textarea id="user_prompt" placeholder="Describe her style, location, mood...">Lora, black leather jacket, ponytail, smiling, sunset lighting, 8k ultra realistic</textarea>
+                </div>
+
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label>Steps</label>
+                            <span id="steps_val">25</span>
+                        </div>
+                        <input type="range" id="steps" min="10" max="50" value="25" 
+                               oninput="document.getElementById('steps_val').innerText = this.value">
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label>Guidance</label>
+                            <span id="gs_val">7.5</span>
+                        </div>
+                        <input type="range" id="guidance_scale" min="1" max="15" value="7.5" step="0.5"
+                               oninput="document.getElementById('gs_val').innerText = this.value">
+                    </div>
+                </div>
+
+                <button id="generate_button" class="btn-primary">
+                    <span>Generate Masterpiece</span>
+                </button>
+            </div>
+
+            <div id="result_section" class="glass-card result-panel" style="display: none;">
+                <div class="result-header">
+                    <h3>Generated Results</h3>
+                    <div class="view-selector">
+                        <button class="view-btn active" data-type="raw">SD Raw</button>
+                        <button class="view-btn" data-type="polished">Polished</button>
+                        <button class="view-btn" data-type="final">FaceFix XL</button>
+                    </div>
+                </div>
+                <div class="image-display">
+                    <div id="loading_spinner" class="spinner"></div>
+                    <img id="main_result" src="" alt="Result">
+                </div>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="glass-card gallery-panel">
+                <h3>Lora Identity</h3>
+                <p class="subtitle">Reference Photos</p>
+                <div class="lora-grid">
+                    <div class="lora-card"><img src="http://localhost:8000/static/images/1.png" alt="Lora 1"></div>
+                    <div class="lora-card"><img src="http://localhost:8000/static/images/2.png" alt="Lora 2"></div>
+                    <div class="lora-card"><img src="http://localhost:8000/static/images/3.png" alt="Lora 3"></div>
+                    <div class="lora-card"><img src="http://localhost:8000/static/images/4.png" alt="Lora 4"></div>
+                </div>
+            </div>
+        </aside>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+        const genBtn = document.getElementById('generate_button');
+        const resultSection = document.getElementById('result_section');
+        const mainImg = document.getElementById('main_result');
+
+        // Логика кнопки генерации
+        genBtn.addEventListener('click', async () => {
+            // Показываем блок результата и спиннер
+            resultSection.style.display = 'block';
+            mainImg.style.opacity = '0.3';
+            genBtn.innerText = 'Generating...';
+            genBtn.disabled = true;
+
+            // Эмуляция запроса к бекенду
+            setTimeout(() => {
+                genBtn.innerText = 'Generate Masterpiece';
+                genBtn.disabled = false;
+                mainImg.style.opacity = '1';
+                // Пока подставим одну из картинок лоры как результат
+                mainImg.src = "http://localhost:8000/static/images/1.png";
+            }, 3000);
+        });
+
+        // Переключатель видов (Raw / Polished / Final)
+        const viewBtns = document.querySelectorAll('.view-btn');
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // Тут будет логика смены src у картинки на разные варианты с бекенда
+                console.log("Switching to:", btn.dataset.type);
+            });
+        });
+    });
+    </script>
+</body>
+</html>
