@@ -113,3 +113,42 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .app-container { grid-template-columns: 1fr; }
     .sidebar { order: -1; }
 }
+
+/* Иконка вопроса */
+.tooltip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    font-size: 10px;
+    cursor: help;
+    margin-left: 5px;
+    transition: background 0.3s;
+}
+
+.tooltip-icon:hover {
+    background: var(--primary-color, #007bff);
+}
+
+/* Текст предупреждений */
+.warning-text {
+    font-size: 11px;
+    margin-top: 5px;
+    min-height: 14px; /* Чтобы верстка не прыгала */
+    color: #ffcc00; /* Желтый для предупреждений */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.warning-text.visible {
+    opacity: 1;
+}
+
+/* Слайдеры */
+.param-slider {
+    width: 100%;
+    cursor: pointer;
+}

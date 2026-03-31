@@ -38,6 +38,8 @@ print('✅ Model saved successfully!')" > download_model.py
 # Запускаем созданный файл
 RUN python download_model.py && rm download_model.py
 
+RUN pip install --no-cache-dir peft==0.7.1 accelerate==0.25.0
+
 # 7. Слой приложения (копируем скрипты)
 # Этот слой будет пересобираться быстрее всего
 COPY . .

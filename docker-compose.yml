@@ -19,6 +19,8 @@ services:
     restart: on-failure
     ports:
       - "8000:8000"
+    volumes:
+      - ./static/results:/app/static/results
 
   code_former:
     build: ./code_former

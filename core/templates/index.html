@@ -19,33 +19,46 @@
             <div class="glass-card generation-panel">
                 <h2>Create Magic</h2>
                 <div class="input-wrapper">
-                    <textarea id="user_prompt" placeholder="Describe her style, location, mood...">Lora, black leather jacket, ponytail, smiling, sunset lighting, 8k ultra realistic</textarea>
+                    <textarea id="user_prompt" placeholder="Describe her style, location, mood...">Lora, black leather jacket, ponytail, smiling</textarea>
                 </div>
 
                 <div class="controls-grid">
                     <div class="control-group">
                         <div class="label-row">
-                            <label>Steps</label>
+                            <label>Steps 
+                                <span class="tooltip-icon" title="Number of generation iterations. More steps = better quality, but slower.">?</span>
+                            </label>
                             <span id="steps_val">25</span>
                         </div>
-                        <input type="range" id="steps" min="10" max="50" value="25" 
-                               oninput="document.getElementById('steps_val').innerText = this.value">
+                        <input type="range" id="steps" min="2" max="50" value="25" class="param-slider">
+                        <p id="steps_warning" class="warning-text"></p>
                     </div>
+
                     <div class="control-group">
                         <div class="label-row">
-                            <label>Guidance</label>
-                            <span id="gs_val">7.5</span>
+                            <label>Guidance 
+                                <span class="tooltip-icon" title="How closely the AI follows your prompt. High values = more 'creative' but can be over-saturated.">?</span>
+                            </label>
+                            <span id="guidance_scale_val">7.5</span>
                         </div>
-                        <input type="range" id="guidance_scale" min="1" max="15" value="7.5" step="0.5"
-                               oninput="document.getElementById('gs_val').innerText = this.value">
+                        <input type="range" id="guidance_scale" min="1" max="15" value="7.5" step="0.5" class="param-slider">
+                        <p id="gs_warning" class="warning-text"></p>
+                    </div>
+
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label>Refine Steps 
+                                <span class="tooltip-icon" title="Post-processing detail enhancement. 0 skips refinement.">?</span>
+                            </label>
+                            <span id="refine_steps_val">30</span>
+                        </div>
+                        <input type="range" id="refine_steps" min="0" max="80" value="30" class="param-slider">
+                        <p id="refine_warning" class="warning-text"></p>
                     </div>
                 </div>
-
-                <button id="generate_button" class="btn-primary">
+            <button id="generate_button" class="btn-primary">
                     <span>Generate Masterpiece</span>
-                </button>
-            </div>
-
+            </button>
             <div id="result_section" class="glass-card result-panel" style="display: none;">
                 <div class="result-header">
                     <h3>Generated Results</h3>
@@ -75,41 +88,6 @@
             </div>
         </aside>
     </main>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-        const genBtn = document.getElementById('generate_button');
-        const resultSection = document.getElementById('result_section');
-        const mainImg = document.getElementById('main_result');
-
-        // Логика кнопки генерации
-        genBtn.addEventListener('click', async () => {
-            // Показываем блок результата и спиннер
-            resultSection.style.display = 'block';
-            mainImg.style.opacity = '0.3';
-            genBtn.innerText = 'Generating...';
-            genBtn.disabled = true;
-
-            // Эмуляция запроса к бекенду
-            setTimeout(() => {
-                genBtn.innerText = 'Generate Masterpiece';
-                genBtn.disabled = false;
-                mainImg.style.opacity = '1';
-                // Пока подставим одну из картинок лоры как результат
-                mainImg.src = "http://localhost:8000/static/images/1.png";
-            }, 3000);
-        });
-
-        // Переключатель видов (Raw / Polished / Final)
-        const viewBtns = document.querySelectorAll('.view-btn');
-        viewBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                viewBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                // Тут будет логика смены src у картинки на разные варианты с бекенда
-                console.log("Switching to:", btn.dataset.type);
-            });
-        });
-    });
-    </script>
+    <script src="/static/scripts/script.js"></script>
 </body>
 </html>
