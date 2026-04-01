@@ -46,6 +46,7 @@ def load_pipeline():
     if device == "cpu":
         # Это немного ускорит генерацию на процессоре
         pipe.enable_attention_slicing()
+        # pipe.unet = torch.compile(pipe.unet, mode="reduce-overhead")
     
     print(f"✅ SD 1.5 готова! Точность: {torch_dtype}")
     return pipe

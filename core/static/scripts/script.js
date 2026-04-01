@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentImages = {}; 
     let pollInterval;
 
+    if ("Notification" in window) {
+        Notification.requestPermission();
+    }
+
     // Мапа для "человеческих" названий этапов
     const stageNames = {
         'base': 'Creating base...',
@@ -73,6 +77,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Активируем кнопку "FaceFix XL" визуально
                 viewBtns.forEach(b => b.classList.remove('active'));
                 document.querySelector('[data-type="final"]').classList.add('active');
+
+                if (Notification.permission === "granted") {
+                    new Notification("Lora Studio", {
+                        body: "✨ Your masterpiece is ready!",
+                        icon: "/static/images/1.png" // Или любой логотип
+                    });
+                }
             }
         }, 1000);
     });
